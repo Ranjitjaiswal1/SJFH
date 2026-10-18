@@ -1031,14 +1031,19 @@ if (fs.existsSync(buildPath)) {
   })
 }
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`====================================================`)
-  console.log(`🚀 Shree Jaiswal Furniture House Full-Stack Backend Running!`)
-  console.log(`📍 URL: http://localhost:${PORT}`)
-  console.log(`🔐 JWT Engine: ACTIVE (HMAC-SHA256, 30-day sessions)`)
-  console.log(`📲 SMS & OTP Gateway: ACTIVE (Store & Fetch APIs live)`)
-  console.log(`📧 Notification Email: ${ADMIN_EMAIL}`)
-  console.log(`📦 Database: ${DB_PATH}`)
-  console.log(`====================================================`)
-})
+// Start server (only when executed directly)
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`====================================================`)
+    console.log(`🚀 Shree Jaiswal Furniture House Full-Stack Backend Running!`)
+    console.log(`📍 URL: http://localhost:${PORT}`)
+    console.log(`🔐 JWT Engine: ACTIVE (HMAC-SHA256, 30-day sessions)`)
+    console.log(`📲 SMS & OTP Gateway: ACTIVE (Store & Fetch APIs live)`)
+    console.log(`📧 Notification Email: ${ADMIN_EMAIL}`)
+    console.log(`📦 Database: ${DB_PATH}`)
+    console.log(`====================================================`)
+  })
+}
+
+module.exports = app
+
