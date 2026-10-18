@@ -4,8 +4,13 @@ const CartContext = createContext()
 
 export function CartProvider({ children }) {
     const [cart, setCart] = useState(() => {
-        const saved = localStorage.getItem('cart')
-        return saved ? JSON.parse(saved) : []
+        try {
+            const saved = localStorage.getItem('cart')
+            return (saved && saved !== 'undefined') ? JSON.parse(saved) : []
+        } catch (e) {
+            console.warn('CartContext: failed to parse cart from localStorage', e)
+            return []
+        }
     })
 
     useEffect(() => {

@@ -7,8 +7,13 @@ export function AuthProvider({ children }) {
     const [token, setToken] = useState(localStorage.getItem('token'))
 
     useEffect(() => {
-        const u = localStorage.getItem('user')
-        if (u) setUser(JSON.parse(u))
+        try {
+            const u = localStorage.getItem('user')
+            if (u && u !== 'undefined' && u !== 'null') setUser(JSON.parse(u))
+        } catch (e) {
+            console.warn('AuthContext: failed to parse user from localStorage', e)
+            localStorage.removeItem('user')
+        }
     }, [])
 
     const login = (userData, tok) => {

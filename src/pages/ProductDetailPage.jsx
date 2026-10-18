@@ -51,21 +51,17 @@ export default function ProductDetailPage() {
         if (!location.state?.product && id) {
             setLoading(true)
             API.get(`/products/${id}`)
-                .then(res => setFetchedProduct(res.data))
+                .then(res => {
+                    if (res && res.data && typeof res.data === 'object' && res.data.name) {
+                        setFetchedProduct(res.data)
+                    } else {
+                        const fallbackFound = (FALLBACK_PRODUCTS || []).find(p => p._id === id || p.id === id)
+                        if (fallbackFound) setFetchedProduct(fallbackFound)
+                    }
+                })
                 .catch(() => {
-                    API.get('/products')
-                        .then(res => {
-                            const found = res.data.find(p => p._id === id || p.id === id)
-                            if (found) setFetchedProduct(found)
-                            else {
-                                const fallbackFound = (FALLBACK_PRODUCTS || []).find(p => p._id === id || p.id === id)
-                                if (fallbackFound) setFetchedProduct(fallbackFound)
-                            }
-                        })
-                        .catch(() => {
-                            const fallbackFound = (FALLBACK_PRODUCTS || []).find(p => p._id === id || p.id === id)
-                            if (fallbackFound) setFetchedProduct(fallbackFound)
-                        })
+                    const fallbackFound = (FALLBACK_PRODUCTS || []).find(p => p._id === id || p.id === id)
+                    if (fallbackFound) setFetchedProduct(fallbackFound)
                 })
                 .finally(() => setLoading(false))
         }

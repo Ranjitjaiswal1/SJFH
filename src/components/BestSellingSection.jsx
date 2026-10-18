@@ -35,11 +35,11 @@ export default function BestSellingSection() {
         async function fetchProducts() {
             try {
                 const res = await API.get("/products")
-                if (mounted && res.data && res.data.length > 0) {
+                if (mounted && res && res.data && Array.isArray(res.data) && res.data.length > 0) {
                     setProducts(res.data)
                 }
             } catch (err) {
-                console.error("Failed to fetch products:", err)
+                console.warn("Failed to fetch products, using fallback data:", err)
             } finally {
                 if (mounted) setLoading(false)
             }
@@ -48,9 +48,11 @@ export default function BestSellingSection() {
         return () => { mounted = false }
     }, [])
 
+    const safeProducts = Array.isArray(products) && products.length > 0 ? products : (FALLBACK_PRODUCTS || [])
+
     const filteredByCategory = tab === "All"
-        ? products
-        : products.filter(p => {
+        ? safeProducts
+        : safeProducts.filter(p => {
             const cat = (p.category || "").toLowerCase()
             const target = tab.toLowerCase()
             if (target === "chair") return cat === "chair" || cat === "office"
@@ -58,9 +60,9 @@ export default function BestSellingSection() {
         })
 
     // Always ensure full 4-column rows (4 or 8 items) so cards always span 100% across the container with zero gaps
-    let filtered = filteredByCategory.slice(0, 8)
+    let filtered = Array.isArray(filteredByCategory) ? filteredByCategory.slice(0, 8) : []
     if (filtered.length > 0 && filtered.length % 4 !== 0) {
-        const others = products.filter(p => !filtered.some(f => f._id === p._id))
+        const others = safeProducts.filter(p => !filtered.some(f => f._id === p._id))
         const needed = 4 - (filtered.length % 4)
         filtered = [...filtered, ...others.slice(0, needed)]
     }
@@ -116,7 +118,7 @@ export default function BestSellingSection() {
                 ) : (
                     <motion.div layout className="kanha-shelf-grid">
                         <AnimatePresence>
-                            {filtered.map(p => {
+                            {(Array.isArray(filtered) ? filtered : []).map(p => {
                                 const orig = p.originalPrice || Math.round(Number(p.price) * 1.25)
                                 const discountPct = orig > p.price ? Math.round(((orig - p.price) / orig) * 100) : 25
                                 const savings = Math.max(0, orig - p.price)
