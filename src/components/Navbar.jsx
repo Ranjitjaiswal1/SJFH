@@ -29,7 +29,6 @@ export default function Navbar() {
         { label: "Custom Made", to: "/#custom", isAnchor: true },
         { label: "About", to: "/about" },
         { label: "Contact", to: "/contact" },
-        { label: "🔐 Admin Portal", to: "/admin" },
     ]
 
     const handleNavClick = (link) => {
@@ -58,19 +57,11 @@ export default function Navbar() {
                         <a href="tel:+919102163272" className="kanha-top-item">
                             📞 +91 9102163272
                         </a>
-                        <span className="kanha-top-sep">|</span>
-                        <Link to="/admin" className="kanha-top-admin-tag" title="Owner Admin Portal">
-                            🔐 Admin
-                        </Link>
                     </div>
                     <div className="kanha-top-right">
                         <span className="kanha-top-highlight">🪵 Premium MDF & Engineered Wood</span>
                         <span className="kanha-top-sep">|</span>
                         <span>🚚 Free Delivery up to 500 km</span>
-                        <span className="kanha-top-sep">|</span>
-                        <Link to="/admin" className="kanha-top-item" style={{ color: '#facc15', fontWeight: 800 }}>
-                            🔐 Admin Portal
-                        </Link>
                         <span className="kanha-top-sep">|</span>
                         <a
                             href="https://youtube.com/@shreejaiswalfurniturehouse?si=NUxIxfnqHAn9w_WW"
@@ -152,18 +143,6 @@ export default function Navbar() {
                         {count > 0 && <span className="kanha-badge">{count}</span>}
                     </Link>
 
-                    {/* Direct Admin Portal Button (Desktop) */}
-                    <Link to="/admin" className="kanha-admin-nav-btn desktop-only" title="Owner & Staff Admin Portal">
-                        <span className="admin-nav-icon">🔐</span>
-                        <span className="admin-nav-text">Admin</span>
-                    </Link>
-
-                    {/* Direct Admin Portal Button (Mobile Quick Tap) */}
-                    <Link to="/admin" className="kanha-mobile-admin-btn mobile-only-inline" title="Admin Portal">
-                        <span className="admin-nav-icon">🔐</span>
-                        <span className="admin-nav-text">Admin</span>
-                    </Link>
-
                     {/* User / Login */}
                     {user ? (
                         <div className="kanha-user-pill">
@@ -212,19 +191,6 @@ export default function Navbar() {
                         transition={{ duration: 0.25 }}
                     >
                         <div className="kanha-mobile-links">
-                            {/* Prominent Admin Portal Banner in Mobile Menu */}
-                            <Link
-                                to="/admin"
-                                onClick={() => setOpen(false)}
-                                className="kanha-mobile-admin-featured-link"
-                            >
-                                <span className="mobile-admin-feat-icon">🔐</span>
-                                <div className="mobile-admin-feat-content">
-                                    <span className="mobile-admin-feat-title">Owner & Staff Admin Portal</span>
-                                    <span className="mobile-admin-feat-sub">Manage Products, Orders & Prices →</span>
-                                </div>
-                            </Link>
-
                             {navLinks.map((link, i) => (
                                 link.isAnchor ? (
                                     <a
@@ -243,7 +209,7 @@ export default function Navbar() {
                                         key={i}
                                         to={link.to}
                                         onClick={() => setOpen(false)}
-                                        className={`mobile-link ${link.to === '/admin' ? 'mobile-link-admin-highlight' : ''}`}
+                                        className="mobile-link"
                                     >
                                         {link.label}
                                     </Link>
