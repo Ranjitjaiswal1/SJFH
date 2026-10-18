@@ -13,6 +13,7 @@ import CustomFurnitureSection from './components/CustomFurnitureSection';
 import Reviews from './components/Reviews';
 import ShowroomsSection from './components/ShowroomsSection';
 import RealGallerySection from './components/RealGallerySection';
+import AdminPortalBanner from './components/AdminPortalBanner';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsappButton';
 import ScrollToTop from './components/ScrollToTop';
@@ -45,6 +46,7 @@ function HomePage() {
       <Reviews />
       <ShowroomsSection />
       <RealGallerySection />
+      <AdminPortalBanner />
       <Footer />
       <WhatsAppButton />
       <ScrollToTop />
