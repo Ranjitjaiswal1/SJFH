@@ -154,7 +154,7 @@ export default function Navbar() {
                             <button onClick={logout} className="kanha-logout-link" title="Logout">✕</button>
                         </div>
                     ) : (
-                        <div className="kanha-side-auth-group">
+                        <div className="kanha-side-auth-group desktop-only">
                             <Link to="/login" className="kanha-login-btn" title="Customer Login">
                                 <span className="login-icon">👤</span>
                                 <span className="login-text">Login</span>
@@ -190,9 +190,6 @@ export default function Navbar() {
                         exit={{ opacity: 0, height: 0 }}
                         transition={{ duration: 0.25 }}
                     >
-                        <div className="kanha-mobile-search">
-                            <SearchBar />
-                        </div>
                         <div className="kanha-mobile-links">
                             {navLinks.map((link, i) => (
                                 link.isAnchor ? (

@@ -266,12 +266,12 @@ export default function CategoryShelves() {
 
                                             {/* Subtitle */}
                                             <p className="kanha-shelf-prod-sub">
-                                                {p.subtitle || "Premium solid seasoned timber"}
+                                                {p.subtitle || "Premium seasoned MDF wood"}
                                             </p>
 
                                             {/* Feature Chips */}
                                             <div className="kanha-card-tags-wrap">
-                                                <span className="kanha-feature-chip">🪵 Solid Wood</span>
+                                                <span className="kanha-feature-chip">🪵 Premium MDF</span>
                                                 <span className="kanha-feature-chip">🛡️ 5-Yr Warranty</span>
                                                 <span className="kanha-feature-chip">✨ High Gloss</span>
                                             </div>

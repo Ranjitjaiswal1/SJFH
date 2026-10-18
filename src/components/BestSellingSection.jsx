@@ -207,12 +207,12 @@ export default function BestSellingSection() {
 
                                             {/* Subtitle / Description */}
                                             <p className="kanha-shelf-prod-sub">
-                                                {p.desc ? p.desc.slice(0, 52) + "..." : "Crafted with solid seasoned timber"}
+                                                {p.desc ? p.desc.slice(0, 52) + "..." : "Premium seasoned MDF wood craftsmanship"}
                                             </p>
 
                                             {/* Feature Chips */}
                                             <div className="kanha-card-tags-wrap">
-                                                <span className="kanha-feature-chip">🪵 Solid Wood</span>
+                                                <span className="kanha-feature-chip">🪵 Premium MDF</span>
 
                                                 <span className="kanha-feature-chip">✨ High Gloss</span>
                                             </div>

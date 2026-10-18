@@ -220,11 +220,11 @@ Kripya iska actual photo catalog, delivery samay aur best discount rate share ka
                             Get Your Dream Furniture Custom-Made
                         </h2>
                         <p className="kanha-custom-hindi-sub">
-                            अपनी पसंद, कमरे की सही नाप और मनपसंद लकड़ी (सीशम/सागवान) में फर्नीचर बनवाएं।
+                            अपनी पसंद, कमरे की सही नाप और प्रीमियम MDF व मॉडर्न फिनिश में फर्नीचर बनवाएं।
                         </p>
 
                         <p className="kanha-custom-desc">
-                            Don't compromise on standard shop sizes. We build customized beds, modular wardrobes, sectional sofas, and dining sets tailored to your room's exact dimensions, timber preference, polish shade, and fabric.
+                            Don't compromise on standard shop sizes. We build customized beds, modular wardrobes, sectional sofas, and dining sets tailored to your room's exact dimensions, board preference, polish shade, and fabric.
                         </p>
 
                         {/* Live Estimate Preview Pill on the left side */}
@@ -243,7 +243,7 @@ Kripya iska actual photo catalog, delivery samay aur best discount rate share ka
                                 </div>
                             </div>
                             <div className="preview-inclusion-note">
-                                Includes: 100% Solid Seasoned Timber + Termite Treatment + Fitting
+                                Includes: 100% High-Density Engineered MDF + Anti-Termite Treatment + Fitting
                             </div>
                         </div>
 

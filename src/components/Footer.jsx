@@ -70,8 +70,8 @@ export default function Footer() {
                             <a href="tel:+919102163272" className="contact-link">
                                 📞 +91 9102163272
                             </a>
-                            <a href="mailto:shareejaiswalfurniturehouse@gmail.com" className="contact-link">
-                                📧 shareejaiswalfurniturehouse@gmail.com
+                            <a href="mailto:shreejaiswalfurniturehouse@gmail.com" className="contact-link">
+                                📧 shreejaiswalfurniturehouse@gmail.com
                             </a>
                             <a
                                 href="https://wa.me/919102163272?text=Hi!%20I'd%20like%20to%20know%20more%20about%20Shree%20Jaiswal%20Furniture%20House%20products%20and%20pricing."

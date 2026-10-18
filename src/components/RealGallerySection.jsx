@@ -495,7 +495,7 @@ export default function RealGallerySection() {
                                                     Album Item #{currentItem?.id} of {REAL_GALLERY_IMAGES.length}
                                                 </span>
                                                 <span className="rg-reader-wood-tag">
-                                                    🪵 100% Solid Seasoned Wood
+                                                    🪵 Premium Seasoned MDF & Wood
                                                 </span>
                                             </div>
                                             <h4 className="rg-reader-title">{currentItem?.title}</h4>
@@ -504,7 +504,7 @@ export default function RealGallerySection() {
 
                                         <div className="rg-reader-actions">
                                             <a 
-                                                href={`https://wa.me/917004060528?text=Hello%20Shree%20Jaiswal%20Furniture%20House,%20I%20am%20viewing%20Item%20#${currentItem?.id}%20(${encodeURIComponent(currentItem?.title || '')})%20in%20your%20Real%20Creation%20Album%20and%20want%20to%20know%20the%20price%20and%20delivery%20details!`}
+                                                href={`https://wa.me/919102163272?text=Hello%20Shree%20Jaiswal%20Furniture%20House,%20I%20am%20viewing%20Item%20#${currentItem?.id}%20(${encodeURIComponent(currentItem?.title || '')})%20in%20your%20Real%20Creation%20Album%20and%20want%20to%20know%20the%20price%20and%20delivery%20details!`}
                                                 target="_blank"
                                                 rel="noreferrer"
                                                 className="rg-reader-wa-btn"
