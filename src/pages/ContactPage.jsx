@@ -34,8 +34,8 @@ export default function ContactPage() {
                     <div className="contact-page-inner">
                         {/* Info Cards */}
                         <motion.div className="contact-info-col"
-                            initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.7 }} viewport={{ once: true }}>
+                            initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6 }} viewport={{ once: true }}>
                             <h2>Get In Touch</h2>
                             <p className="contact-intro">Visit our showroom or reach out via WhatsApp, call, or email. We respond within minutes.</p>
 
@@ -71,8 +71,8 @@ export default function ContactPage() {
 
                         {/* Form */}
                         <motion.form className="contact-form-box" onSubmit={handleSubmit}
-                            initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.7 }} viewport={{ once: true }}>
+                            initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6 }} viewport={{ once: true }}>
                             <h3>Send a Message</h3>
                             <div className="form-group">
                                 <label>Your Name</label>

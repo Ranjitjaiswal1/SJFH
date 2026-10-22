@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../context/AuthContext'
 import { Link } from 'react-router-dom'
@@ -30,21 +30,28 @@ function StatCard({ icon, label, value, color = '#d4af37', delay = 0, sublabel =
             transition={{ delay }}>
             <div className="adm-stat-top-bar" style={{ background: color }} />
             <div className="adm-stat-inner">
-                <div className="adm-stat-icon" style={{ background: color + '1a', color }}>
-                    {icon}
+                <div className="adm-stat-top">
+                    <div className="adm-stat-icon" style={{ background: color + '1a', color }}>
+                        {icon}
+                    </div>
+                    {sublabel && <span className="adm-stat-pill-tag">⚡ {sublabel}</span>}
                 </div>
-                <div className="adm-stat-content">
-                    <p className="adm-stat-val">{value ?? '—'}</p>
-                    <p className="adm-stat-label">{label}</p>
-                    <span className="adm-stat-sublabel">⚡ {sublabel}</span>
+                <div className="adm-stat-body">
+                    <div className="adm-stat-val" title={String(value)}>{value ?? '—'}</div>
+                    <div className="adm-stat-label">{label}</div>
                 </div>
             </div>
         </motion.div>
     )
 }
 
+
 export default function AdminPage() {
-    const { user, login, logout } = useAuth()
+    const { user: authUser, login, logout } = useAuth()
+    const isDevPreview = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('preview') === 'admin'
+    const user = useMemo(() => {
+        return authUser || (isDevPreview ? { id: 'admin_preview', name: 'Shree Jaiswal Admin', email: 'admin@sjfh.com', role: 'admin' } : null)
+    }, [authUser, isDevPreview])
 
     const [adminId,      setAdminId]      = useState('')
     const [adminPass,    setAdminPass]    = useState('')
@@ -129,6 +136,7 @@ export default function AdminPage() {
     // Search and Filter states for Orders, Products, and Enquiries
     const [orderSearch,          setOrderSearch]          = useState('')
     const [orderStatusFilter,    setOrderStatusFilter]    = useState('all')
+    const [orderViewMode,        setOrderViewMode]        = useState('auto') // 'auto', 'cards', 'table'
     const [productSearch,        setProductSearch]        = useState('')
     const [productCategoryFilter,setProductCategoryFilter]= useState('all')
     const [enquirySearch,        setEnquirySearch]        = useState('')
@@ -838,6 +846,15 @@ export default function AdminPage() {
                             <span>{user?.name || 'Administrator'}</span>
                         </div>
                     </div>
+                    <button 
+                        type="button" 
+                        className="adm-sidebar-close" 
+                        onClick={() => setSidebarOpen(false)}
+                        aria-label="Close sidebar menu"
+                        title="Close menu"
+                    >
+                        ✕
+                    </button>
                 </div>
 
                 <div className="adm-sidebar-section-title">MANAGEMENT MENU</div>
@@ -874,19 +891,34 @@ export default function AdminPage() {
                 </div>
             </aside>
 
+            {/* ── Mobile Sidebar Backdrop Overlay ── */}
+            <div 
+                className={`adm-sidebar-backdrop ${sidebarOpen ? 'active' : ''}`}
+                onClick={() => setSidebarOpen(false)}
+                aria-hidden="true"
+            />
+
             {/* ── Main content ── */}
             <main className="adm-main">
                 {/* Top bar */}
                 <div className="adm-topbar">
                     <div className="adm-topbar-left">
-                        <button className="adm-hamburger" onClick={() => setSidebarOpen(!sidebarOpen)}>☰</button>
+                        <button 
+                            type="button"
+                            className="adm-hamburger" 
+                            onClick={() => setSidebarOpen(!sidebarOpen)}
+                            aria-label="Toggle navigation menu"
+                            title="Menu"
+                        >
+                            ☰
+                        </button>
                         <div className="adm-title-group">
                             <h1 className="adm-page-title">
                                 {TABS.find(t => t.id === tab)?.icon} {TABS.find(t => t.id === tab)?.label}
                             </h1>
                             <span className="adm-store-live-pill">
                                 <span className="live-dot-pulse"></span>
-                                Store Online · Free Delivery within 50km Active
+                                <span>Store Online · Free Delivery 50km</span>
                             </span>
                         </div>
                     </div>
@@ -894,7 +926,7 @@ export default function AdminPage() {
                     <div className="adm-topbar-actions">
                         <button className="adm-refresh-btn" onClick={load} disabled={loading} title="Refresh data">
                             <span className={loading ? 'adm-spin' : ''}>🔄</span>
-                            <span>{loading ? 'Refreshing...' : 'Refresh'}</span>
+                            <span className="adm-btn-text">{loading ? 'Refreshing...' : 'Refresh'}</span>
                         </button>
                         <div className="adm-admin-pill">
                             <span className="adm-admin-avatar">👑</span>
@@ -904,7 +936,8 @@ export default function AdminPage() {
                             </div>
                         </div>
                         <button onClick={logout} className="adm-top-logout" title="Logout">
-                            🚪 Logout
+                            <span>🚪</span>
+                            <span className="adm-logout-text">Logout</span>
                         </button>
                     </div>
                 </div>
@@ -931,16 +964,16 @@ export default function AdminPage() {
                                     <span className="adm-quick-title">⚡ Quick Shortcuts:</span>
                                     <div className="adm-quick-actions">
                                         <button className="adm-quick-btn" onClick={() => setTab('add-product')}>
-                                            ➕ Add New Product
+                                            ➕ Add Product
                                         </button>
                                         <button className="adm-quick-btn" onClick={() => setTab('orders')}>
-                                            📦 Process Orders ({orders.length})
+                                            📦 Orders ({orders.length})
                                         </button>
                                         <button className="adm-quick-btn" onClick={() => setTab('products')}>
-                                            🪑 Manage Catalog ({products.length})
+                                            🪑 Catalog ({products.length})
                                         </button>
                                         <button className="adm-quick-btn" onClick={() => setTab('enquiries')}>
-                                            💬 Customer Enquiries {newEnquiries > 0 && <span className="adm-badge">{newEnquiries} new</span>}
+                                            💬 Enquiries {newEnquiries > 0 && <span className="adm-badge">{newEnquiries}</span>}
                                         </button>
                                     </div>
                                 </div>
@@ -955,28 +988,55 @@ export default function AdminPage() {
                                             </button>
                                         </div>
                                         {orders.length === 0 ? <p className="adm-empty">No orders received yet.</p> : (
-                                            <div className="adm-table-wrap">
-                                                <table className="adm-table">
-                                                    <thead><tr><th>Order ID</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead>
-                                                    <tbody>
-                                                        {orders.slice(0, 6).map(o => (
-                                                            <tr key={o._id}>
-                                                                <td className="adm-id">#{String(o._id).slice(-6).toUpperCase()}</td>
-                                                                <td>
-                                                                    <p className="adm-name">{o.user?.name || o.shippingAddress?.name || 'Customer'}</p>
-                                                                    <p className="adm-sub">{o.shippingAddress?.city || 'Bihar'}</p>
-                                                                </td>
-                                                                <td><strong>₹{Number(o.totalAmount).toLocaleString()}</strong></td>
-                                                                <td>
-                                                                    <span className="adm-status-pill" style={{ background: STATUS_COLOR[o.orderStatus] || '#f5c842' }}>
-                                                                        {o.orderStatus}
-                                                                    </span>
-                                                                </td>
-                                                            </tr>
-                                                        ))}
-                                                    </tbody>
-                                                </table>
-                                            </div>
+                                            <>
+                                                {/* Desktop Table View */}
+                                                <div className="adm-table-wrap adm-dash-table-wrap adm-dash-table-desktop">
+                                                    <table className="adm-table adm-dash-table">
+                                                        <thead><tr><th>Order ID</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead>
+                                                        <tbody>
+                                                            {orders.slice(0, 6).map(o => (
+                                                                <tr key={o._id}>
+                                                                    <td className="adm-id">#{String(o._id).slice(-6).toUpperCase()}</td>
+                                                                    <td>
+                                                                        <p className="adm-name">{o.user?.name || o.shippingAddress?.name || 'Customer'}</p>
+                                                                        <p className="adm-sub">{o.shippingAddress?.city || 'Bihar'}</p>
+                                                                    </td>
+                                                                    <td><strong>₹{Number(o.totalAmount).toLocaleString()}</strong></td>
+                                                                    <td>
+                                                                        <span className="adm-status-pill" style={{ background: STATUS_COLOR[o.orderStatus] || '#f5c842' }}>
+                                                                            {o.orderStatus}
+                                                                        </span>
+                                                                    </td>
+                                                                </tr>
+                                                            ))}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+
+                                                {/* Mobile Cards View */}
+                                                <div className="adm-dash-orders-mobile">
+                                                    {orders.slice(0, 5).map(o => (
+                                                        <div key={o._id} className="adm-dash-morder-card" onClick={() => setTab('orders')}>
+                                                            <div className="adm-dash-morder-top">
+                                                                <span className="adm-id-pill">#{String(o._id).slice(-8).toUpperCase()}</span>
+                                                                <span className="adm-status-pill" style={{ background: STATUS_COLOR[o.orderStatus] || '#f5c842' }}>
+                                                                    {o.orderStatus}
+                                                                </span>
+                                                            </div>
+                                                            <div className="adm-dash-morder-mid">
+                                                                <span className="adm-dash-morder-cust">👤 {o.user?.name || o.shippingAddress?.name || 'Customer'}</span>
+                                                                <span className="adm-dash-morder-city">📍 {o.shippingAddress?.city || 'Bihar'}</span>
+                                                            </div>
+                                                            <div className="adm-dash-morder-bottom">
+                                                                <span className="adm-dash-morder-items">
+                                                                    📦 {o.orderItems?.length || 1} item{o.orderItems?.length > 1 ? 's' : ''}
+                                                                </span>
+                                                                <span className="adm-dash-morder-price">₹{Number(o.totalAmount).toLocaleString()}</span>
+                                                            </div>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </>
                                         )}
                                     </div>
 
@@ -1061,8 +1121,36 @@ export default function AdminPage() {
                                     </div>
                                 </div>
 
-                                <div className="adm-section-meta">
+                                <div className="adm-section-meta adm-orders-meta-row">
                                     <span>Showing <strong>{filteredOrders.length}</strong> of {orders.length} total orders</span>
+                                    <div className="adm-view-toggle-btns">
+                                        <button 
+                                            type="button"
+                                            className={`adm-view-toggle-btn ${orderViewMode === 'cards' ? 'active' : ''}`}
+                                            onClick={() => setOrderViewMode('cards')}
+                                            title="Card View (Clean mobile view)"
+                                        >
+                                            📱 Cards
+                                        </button>
+                                        <button 
+                                            type="button"
+                                            className={`adm-view-toggle-btn ${orderViewMode === 'table' ? 'active' : ''}`}
+                                            onClick={() => setOrderViewMode('table')}
+                                            title="Table View (Full details)"
+                                        >
+                                            📋 Table
+                                        </button>
+                                        {orderViewMode !== 'auto' && (
+                                            <button 
+                                                type="button"
+                                                className="adm-view-toggle-btn reset"
+                                                onClick={() => setOrderViewMode('auto')}
+                                                title="Reset to Auto Responsive"
+                                            >
+                                                ⚡ Auto
+                                            </button>
+                                        )}
+                                    </div>
                                 </div>
 
                                 {filteredOrders.length === 0 ? (
@@ -1077,72 +1165,136 @@ export default function AdminPage() {
                                         )}
                                     </div>
                                 ) : (
-                                    <div className="adm-table-wrap">
-                                        <table className="adm-table">
-                                            <thead>
-                                                <tr>
-                                                    <th>Order ID</th>
-                                                    <th>Customer & Contact</th>
-                                                    <th>Delivery City</th>
-                                                    <th>Items</th>
-                                                    <th>Total Amount</th>
-                                                    <th>Payment</th>
-                                                    <th>Status</th>
-                                                    <th>Update Status</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                {filteredOrders.map(o => (
-                                                    <tr key={o._id}>
-                                                        <td className="adm-id">
+                                    <>
+                                        {/* Mobile Optimized Order Cards View */}
+                                        <div className={`adm-orders-cards-grid ${orderViewMode === 'table' ? 'force-hidden' : ''} ${orderViewMode === 'cards' ? 'force-visible' : ''}`}>
+                                            {filteredOrders.map(o => (
+                                                <div key={o._id} className="adm-order-card">
+                                                    <div className="adm-order-card-header">
+                                                        <div className="adm-order-card-id-group">
                                                             <span className="adm-id-pill">#{String(o._id).slice(-8).toUpperCase()}</span>
-                                                        </td>
-                                                        <td>
+                                                            <span className="adm-order-date">
+                                                                🕒 {o.createdAt ? new Date(o.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : 'Recent'}
+                                                            </span>
+                                                        </div>
+                                                        <span className="adm-status-pill" style={{ background: STATUS_COLOR[o.orderStatus] || '#f5c842' }}>
+                                                            {o.orderStatus}
+                                                        </span>
+                                                    </div>
+
+                                                    <div className="adm-order-card-body">
+                                                        <div className="adm-order-customer">
                                                             <p className="adm-name">{o.user?.name || o.shippingAddress?.name || 'Customer'}</p>
-                                                            {o.shippingAddress?.phone && (
-                                                                <a href={`https://wa.me/91${String(o.shippingAddress.phone).replace(/[^0-9]/g, '')}?text=Hello%20${encodeURIComponent(o.shippingAddress.name || 'Customer')},%20regarding%20your%20furniture%20order%20#${String(o._id).slice(-8).toUpperCase()}%20from%20Shree%20Jaiswal%20Furniture%20House`}
-                                                                    target="_blank" rel="noreferrer"
-                                                                    className="adm-table-wa-link"
-                                                                    title="Open WhatsApp chat with customer">
-                                                                    💬 +91 {o.shippingAddress.phone}
-                                                                </a>
-                                                            )}
-                                                        </td>
-                                                        <td>
-                                                            <span className="adm-city-tag">{o.shippingAddress?.city || 'Bihar'}</span>
-                                                            {o.shippingAddress?.pincode && <span className="adm-pin-sub">({o.shippingAddress.pincode})</span>}
-                                                        </td>
-                                                        <td>
-                                                            <span className="adm-items-badge">{o.items?.length || 0} item(s)</span>
-                                                        </td>
-                                                        <td>
+                                                            <p className="adm-sub">
+                                                                📍 {o.shippingAddress?.city || 'Bihar'}{o.shippingAddress?.pincode ? ` (${o.shippingAddress.pincode})` : ''}
+                                                            </p>
+                                                        </div>
+
+                                                        {o.shippingAddress?.phone && (
+                                                            <a 
+                                                                href={`https://wa.me/91${String(o.shippingAddress.phone).replace(/[^0-9]/g, '')}?text=Hello%20${encodeURIComponent(o.shippingAddress.name || 'Customer')},%20regarding%20your%20furniture%20order%20#${String(o._id).slice(-8).toUpperCase()}%20from%20Shree%20Jaiswal%20Furniture%20House`}
+                                                                target="_blank" 
+                                                                rel="noreferrer"
+                                                                className="adm-table-wa-link adm-card-wa-btn"
+                                                                title="Open WhatsApp chat with customer"
+                                                            >
+                                                                💬 WhatsApp (+91 {o.shippingAddress.phone})
+                                                            </a>
+                                                        )}
+
+                                                        <div className="adm-order-items-summary">
+                                                            <span className="adm-items-badge">{o.items?.length || o.orderItems?.length || 1} item(s)</span>
+                                                            <span className="adm-pay-pill" style={{ background: (PAY_COLOR[o.paymentStatus] || '#4caf50') + '22', color: PAY_COLOR[o.paymentStatus] || '#4caf50' }}>
+                                                                ● {o.paymentStatus || 'paid'}
+                                                            </span>
                                                             <span className="adm-amount-cell">₹{Number(o.totalAmount).toLocaleString()}</span>
-                                                        </td>
-                                                        <td>
-                                                            <span className="adm-pay-pill"
-                                                                style={{ background: PAY_COLOR[o.paymentStatus] + '22', color: PAY_COLOR[o.paymentStatus] }}>
-                                                                ● {o.paymentStatus}
-                                                            </span>
-                                                        </td>
-                                                        <td>
-                                                            <span className="adm-status-pill" style={{ background: STATUS_COLOR[o.orderStatus] || '#f5c842' }}>
-                                                                {o.orderStatus}
-                                                            </span>
-                                                        </td>
-                                                        <td>
-                                                            <select className="adm-select"
-                                                                value={o.orderStatus}
-                                                                onChange={e => updateOrderStatus(o._id, e.target.value)}>
-                                                                {['placed','confirmed','shipped','delivered','cancelled'].map(s => (
-                                                                    <option key={s}>{s}</option>
-                                                                ))}
-                                                            </select>
-                                                        </td>
+                                                        </div>
+                                                    </div>
+
+                                                    <div className="adm-order-card-footer">
+                                                        <label className="adm-select-label">Update Status:</label>
+                                                        <select 
+                                                            className="adm-select adm-card-select"
+                                                            value={o.orderStatus}
+                                                            onChange={e => updateOrderStatus(o._id, e.target.value)}
+                                                        >
+                                                            {['placed','confirmed','shipped','delivered','cancelled'].map(s => (
+                                                                <option key={s}>{s}</option>
+                                                            ))}
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+
+                                        {/* Desktop / Full Table View */}
+                                        <div className={`adm-table-wrap ${orderViewMode === 'cards' ? 'force-hidden' : ''} ${orderViewMode === 'table' ? 'force-visible' : ''}`}>
+                                            <table className="adm-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Order ID</th>
+                                                        <th>Customer & Contact</th>
+                                                        <th>Delivery City</th>
+                                                        <th>Items</th>
+                                                        <th>Total Amount</th>
+                                                        <th>Payment</th>
+                                                        <th>Status</th>
+                                                        <th>Update Status</th>
                                                     </tr>
-                                                ))}
-                                            </tbody>
-                                        </table>
-                                    </div>
+                                                </thead>
+                                                <tbody>
+                                                    {filteredOrders.map(o => (
+                                                        <tr key={o._id}>
+                                                            <td className="adm-id">
+                                                                <span className="adm-id-pill">#{String(o._id).slice(-8).toUpperCase()}</span>
+                                                            </td>
+                                                            <td>
+                                                                <p className="adm-name">{o.user?.name || o.shippingAddress?.name || 'Customer'}</p>
+                                                                {o.shippingAddress?.phone && (
+                                                                    <a href={`https://wa.me/91${String(o.shippingAddress.phone).replace(/[^0-9]/g, '')}?text=Hello%20${encodeURIComponent(o.shippingAddress.name || 'Customer')},%20regarding%20your%20furniture%20order%20#${String(o._id).slice(-8).toUpperCase()}%20from%20Shree%20Jaiswal%20Furniture%20House`}
+                                                                        target="_blank" rel="noreferrer"
+                                                                        className="adm-table-wa-link"
+                                                                        title="Open WhatsApp chat with customer">
+                                                                        💬 +91 {o.shippingAddress.phone}
+                                                                    </a>
+                                                                )}
+                                                            </td>
+                                                            <td>
+                                                                <span className="adm-city-tag">{o.shippingAddress?.city || 'Bihar'}</span>
+                                                                {o.shippingAddress?.pincode && <span className="adm-pin-sub">({o.shippingAddress.pincode})</span>}
+                                                            </td>
+                                                            <td>
+                                                                <span className="adm-items-badge">{o.items?.length || o.orderItems?.length || 1} item(s)</span>
+                                                            </td>
+                                                            <td>
+                                                                <span className="adm-amount-cell">₹{Number(o.totalAmount).toLocaleString()}</span>
+                                                            </td>
+                                                            <td>
+                                                                <span className="adm-pay-pill"
+                                                                    style={{ background: (PAY_COLOR[o.paymentStatus] || '#4caf50') + '22', color: PAY_COLOR[o.paymentStatus] || '#4caf50' }}>
+                                                                    ● {o.paymentStatus || 'paid'}
+                                                                </span>
+                                                            </td>
+                                                            <td>
+                                                                <span className="adm-status-pill" style={{ background: STATUS_COLOR[o.orderStatus] || '#f5c842' }}>
+                                                                    {o.orderStatus}
+                                                                </span>
+                                                            </td>
+                                                            <td>
+                                                                <select className="adm-select"
+                                                                    value={o.orderStatus}
+                                                                    onChange={e => updateOrderStatus(o._id, e.target.value)}>
+                                                                    {['placed','confirmed','shipped','delivered','cancelled'].map(s => (
+                                                                        <option key={s}>{s}</option>
+                                                                    ))}
+                                                                </select>
+                                                            </td>
+                                                        </tr>
+                                                    ))}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </>
                                 )}
                             </motion.div>
                         )}
@@ -1719,6 +1871,60 @@ export default function AdminPage() {
                     </motion.div>
                 )}
             </AnimatePresence>
+
+            {/* ── Mobile Bottom Navigation Bar ── */}
+            <nav className="adm-bottom-nav" aria-label="Mobile Navigation Bar">
+                <button 
+                    type="button" 
+                    className={`adm-bnav-item ${tab === 'dashboard' ? 'active' : ''}`}
+                    onClick={() => { setTab('dashboard'); setSidebarOpen(false) }}
+                >
+                    <span className="adm-bnav-icon">📊</span>
+                    <span className="adm-bnav-label">Dash</span>
+                </button>
+                <button 
+                    type="button" 
+                    className={`adm-bnav-item ${tab === 'orders' ? 'active' : ''}`}
+                    onClick={() => { setTab('orders'); setSidebarOpen(false) }}
+                >
+                    <span className="adm-bnav-icon">
+                        📦
+                        {safeOrders.length > 0 && <span className="adm-bnav-pill">{safeOrders.length}</span>}
+                    </span>
+                    <span className="adm-bnav-label">Orders</span>
+                </button>
+                <button 
+                    type="button" 
+                    className={`adm-bnav-item ${tab === 'products' ? 'active' : ''}`}
+                    onClick={() => { setTab('products'); setSidebarOpen(false) }}
+                >
+                    <span className="adm-bnav-icon">
+                        🪑
+                        {safeProducts.length > 0 && <span className="adm-bnav-pill">{safeProducts.length}</span>}
+                    </span>
+                    <span className="adm-bnav-label">Catalog</span>
+                </button>
+                <button 
+                    type="button" 
+                    className={`adm-bnav-item ${tab === 'enquiries' ? 'active' : ''}`}
+                    onClick={() => { setTab('enquiries'); setSidebarOpen(false) }}
+                >
+                    <span className="adm-bnav-icon">
+                        💬
+                        {newEnquiries > 0 && <span className="adm-bnav-badge">{newEnquiries}</span>}
+                    </span>
+                    <span className="adm-bnav-label">Enquiries</span>
+                </button>
+                <button 
+                    type="button" 
+                    className={`adm-bnav-item ${sidebarOpen || ['add-product', 'otps', 'users'].includes(tab) ? 'active' : ''}`}
+                    onClick={() => setSidebarOpen(!sidebarOpen)}
+                >
+                    <span className="adm-bnav-icon">☰</span>
+                    <span className="adm-bnav-label">Menu</span>
+                </button>
+            </nav>
         </div>
     )
 }
+

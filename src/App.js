@@ -1,5 +1,5 @@
 import './App.css';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 
 // Layout & Global Components
 import Navbar from './components/Navbar';
@@ -16,6 +16,7 @@ import RealGallerySection from './components/RealGallerySection';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsappButton';
 import ScrollToTop from './components/ScrollToTop';
+import AIChatbot from './components/AIChatbot';
 
 // Pages
 import LoginPage from './pages/LoginPage';
@@ -53,6 +54,9 @@ function HomePage() {
 
 
 function App() {
+  const location = useLocation();
+  const isAdmin = location.pathname.startsWith('/admin');
+
   return (
     <>
       <ScrollToTop />
@@ -71,6 +75,7 @@ function App() {
         <Route path="/orders" element={<OrdersPage />} />
         <Route path="/admin" element={<AdminPage />} />
       </Routes>
+      {!isAdmin && <AIChatbot />}
     </>
   );
 }

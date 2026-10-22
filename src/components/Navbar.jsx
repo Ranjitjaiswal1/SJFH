@@ -218,6 +218,9 @@ export default function Navbar() {
                             <Link to="/login" onClick={() => setOpen(false)} className="mobile-link">
                                 👤 Customer Login / Account
                             </Link>
+                            <Link to="/admin" onClick={() => setOpen(false)} className="mobile-link" style={{ color: '#c98a3e', fontWeight: 700 }}>
+                                🔐 Staff &amp; Admin Portal
+                            </Link>
                         </div>
                         <div className="kanha-mobile-footer">
                             <a

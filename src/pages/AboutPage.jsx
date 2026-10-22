@@ -38,8 +38,8 @@ export default function AboutPage() {
                 <section className="about-page-section">
                     <div className="about-page-inner">
                         <motion.div className="about-page-img"
-                            initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.7 }} viewport={{ once: true }}
+                            initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6 }} viewport={{ once: true }}
                             style={{ position: 'relative' }}>
                             <img src="/bannner.jpeg" alt="Our Shop" />
                             <div className="kanha-watermark">
@@ -48,8 +48,8 @@ export default function AboutPage() {
                             </div>
                         </motion.div>
                         <motion.div className="about-page-text"
-                            initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.7 }} viewport={{ once: true }}>
+                            initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6 }} viewport={{ once: true }}>
                             <span className="about-tag">Our Story</span>
                             <h2>Crafting Furniture <span>With Heart</span></h2>
                             <p>Shree Jaiswal Furniture House was founded in 2015 by Sunil Jaiswal in Ghorasahan, East Champaran, Bihar. What started as a small workshop has grown into one of the most trusted furniture shops in the region.</p>
@@ -72,9 +72,9 @@ export default function AboutPage() {
                     <div className="timeline">
                         {milestones.map((m, i) => (
                             <motion.div key={i} className={`timeline-item ${i % 2 === 0 ? 'left' : 'right'}`}
-                                initial={{ opacity: 0, x: i % 2 === 0 ? -40 : 40 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.6, delay: i * 0.1 }}
+                                initial={{ opacity: 0, y: 25 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5, delay: i * 0.08 }}
                                 viewport={{ once: true }}>
                                 <div className="timeline-dot"></div>
                                 <div className="timeline-card">
