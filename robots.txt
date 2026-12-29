@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shree-jaiswal-furniture-house.vercel.app/sitemap.xml
